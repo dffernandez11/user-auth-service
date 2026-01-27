@@ -1875,8 +1875,8 @@ Endpoint: `GET /api/v1/health`
 
 ```bash
 # Clonar repositorio
-git clone https://github.com/dffernandez11/sistema-gestion-infraestructura-telecomunicaciones.git
-cd backend/user-auth-service
+git clone https://github.com/dffernandez11/user-auth-service.git
+cd user-auth-service
 
 # Instalar dependencias
 npm install
@@ -2083,3 +2083,4 @@ Para soporte técnico o consultas sobre el servicio, contactar al equipo de desa
 
 **Versión**: 1.0.0  
 **Última Actualización**: Noviembre 2025
+
