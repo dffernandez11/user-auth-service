@@ -1,0 +1,40 @@
+# ==================================== 
+# USER AUTH SERVICE
+# Microservicio de Autenticación
+# y Gestión de Usuarios
+# ====================================
+
+services:
+  user-auth-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    container_name: user-auth-service
+    restart: unless-stopped
+    ports:
+      - "3031:3031"
+    env_file:
+      - .env
+    environment:
+      # Sobrescribir host para conectar a contenedores
+      DB_HOST: postgresql
+      REDIS_HOST: redis
+      RABBITMQ_URI: amqp://app_user:InfraEmtel!2025@rabbitmq:5672
+      NODE_ENV: production
+    networks:
+      - emtel-network
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://user-auth-service:3031/api/v1/health', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+# ====================
+# Networks
+# ====================
+networks:
+  emtel-network:
+    name: emtel-network
+    driver: bridge
